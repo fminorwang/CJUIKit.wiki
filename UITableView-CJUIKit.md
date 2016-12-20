@@ -43,12 +43,24 @@ __weak UITableView *_wss = _tableView;
 ```
 
 * 默认展示风格
-
+垂直风格：
 ```objc
 [_tableView setRefreshStyle:CJPullUpdatorViewStyleVertical]; 
 ```
+![垂直风格](https://raw.githubusercontent.com/fminorwang/CJUIKit/master/resources/vertical.gif)
 
-
+水平风格
 ```objc
 [_tableView setRefreshStyle:CJPullUpdatorViewStyleHorizontal]; 
 ```
+![水平风格](https://raw.githubusercontent.com/fminorwang/CJUIKit/master/resources/horizontal.gif)
+
+* 自定义刷新UI
+
+参考代码中的 *TSUpdateAnimationView* (目前只支持刷新的自定义控件)
+```objc
+TSUpdateAnimationView *_refreshView = [[TSUpdateAnimationView alloc] init];
+[_refreshView setFrame:CGRectMake(0, 0, self.view.bounds.size.width, 40.0)];
+[_customRefreshTableView setUpdateAnimationView:_refreshView];
+```
+![自定义](https://raw.githubusercontent.com/fminorwang/CJUIKit/master/resources/custom.gif)
